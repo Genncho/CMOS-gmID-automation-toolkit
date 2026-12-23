@@ -1,0 +1,20 @@
+# --- Simulation data and PDK files: confidential, never commit ---
+*.mat
+*.tar.gz
+sweep.raw/
+*.scs
+
+# --- Generated plots (made from the PDK data; rerun the script to get them) ---
+*.png
+*.pdf
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Editor / tools ---
+.vscode/
+.claude/settings.local.json
