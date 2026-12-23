@@ -10,6 +10,9 @@ differential pairs.
 2. The results are packed there as `sweep.tar.gz` and copied here with scp.
 3. `gmid_import.py` converts `sweep.tar.gz` to `nch.mat`.
 4. `plot_gmid.py` plots fT and gm/ID versus ID/W from `nch.mat`.
+   `plot_gmid_vgs.py` plots gm/ID versus VGS to `gmid_vs_vgs.png` (local only).
+   The README figure `docs/gmid_example.png` is synthetic (EKV-style model,
+   `docs/make_example_figure.py`). Never put simulation-derived plots in `docs/`.
 5. `pygmid` is used for interpolated lookups.
 
 Run scripts from this folder on Windows, e.g. `python plot_gmid.py`.

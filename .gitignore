@@ -7,6 +7,8 @@ sweep.raw/
 # --- Generated plots (made from the PDK data; rerun the script to get them) ---
 *.png
 *.pdf
+# ...except the figures shown in README.md
+!docs/*.png
 
 # --- Python ---
 __pycache__/
