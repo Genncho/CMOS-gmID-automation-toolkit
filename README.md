@@ -1,5 +1,12 @@
 # CMOS gm/ID automation toolkit
 
+> [!WARNING]
+> **Alpha version.** The lookup table is simulated for a single device size,
+> W = 1 µm with 1 finger. Any other width is obtained by scaling the current
+> linearly with W, which is **not correct** for real devices: narrow-width
+> and layout (finger/stress) effects make the current density depend on W.
+> See [Known limitations](#known-limitations) before using the results.
+
 Python tools for sizing analog CMOS transistors with the **gm/ID method**, using
 lookup tables simulated in Cadence Spectre on the generic 45 nm PDK (GPDK045).
 The planned use is OTA design, including cascodes and differential pairs.
@@ -69,8 +76,24 @@ and all values are in SI units (L in metres).
 Stored quantities: `ID GM GDS GMB VT CGG CGS CGD CDD` (and `CSS` if saved).
 f<sub>T</sub> is computed as g<sub>m</sub> / (2π C<sub>GG</sub>).
 
-## Status
+## Known limitations
 
+This is an alpha version. Check every result in your simulator.
+
+- **Only W = 1 µm, 1 finger is simulated.** Sizing computes
+  W = I<sub>D</sub> / (I<sub>D</sub>/W), which assumes the current scales
+  linearly with W. It does not. Example check against Spectre at
+  L = 160 nm, V<sub>GS</sub> = 0.526 V, V<sub>DS</sub> = 0.4 V:
+
+  | Device | I<sub>D</sub> table | I<sub>D</sub> Spectre | Error |
+  |---|---|---|---|
+  | W = 1 µm, 1 finger | 6.90 µA | 6.91 µA | 0.2 % |
+  | W = 9.7 µm, 1 finger | 66.96 µA | 54.72 µA | 18 % |
+
+  The interpolation in L, V<sub>GS</sub>, V<sub>DS</sub> and V<sub>SB</sub> is
+  accurate (first row); the error comes from the W scaling (second row).
+  The fix, planned for the next version, is to add finger width and number of
+  fingers as sweep axes and interpolate in W as well.
 - NMOS only for now. A PMOS table is planned.
 - Not yet verified: whether Spectre's `cgg` and `cdd` already include the
   overlap and junction capacitance. If they do, C<sub>GG</sub> is counted
