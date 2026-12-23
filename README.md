@@ -1,4 +1,4 @@
-# gm/ID transistor sizing (GPDK045)
+# CMOS gm/ID automation toolkit
 
 Python tools for sizing analog CMOS transistors with the **gm/ID method**, using
 lookup tables simulated in Cadence Spectre on the generic 45 nm PDK (GPDK045).
